@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemáticas, Vectores 3D y Optimización — esto es un título y aquí se pone (Transformaciones Lineales 3D, Matrices, Simplex y Gradiente)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/07_matematicas_calculo_vectores_y_optimizacion.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>07 · Simulador de Matemáticas, Vectores 3D y Optimización</h1>
+    <div class="math-lab-shell" style="margin-top:1rem;">
+      <aside class="ds-card">
+        <h2>Matriz de Transformación</h2>
+        <div class="math-matrix" style="--cols:3;margin-top:0.75rem;">
+          <span>0.86</span><span>-0.50</span><span>0.00</span>
+          <span>0.50</span><span>0.86</span><span>0.00</span>
+          <span>0.00</span><span>0.00</span><span>1.00</span>
+        </div>
+        <h3 style="margin-top:1.25rem;">Tableau Simplex</h3>
+        <table class="simplex-tableau" style="margin-top:0.5rem;">
+          <thead><tr><th>x1</th><th>x2</th><th>RHS</th></tr></thead>
+          <tbody>
+            <tr><td data-pivot="true">2.0</td><td>1.0</td><td>100</td></tr>
+            <tr><td>1.0</td><td>3.0</td><td>90</td></tr>
+          </tbody>
+        </table>
+      </aside>
+      <section class="ds-card" style="display:grid;gap:1rem;">
+        <h2>Espacio Vectorial 3D (CSS <code>preserve-3d</code>)</h2>
+        <div class="vector-space-3d">
+          <div class="vector-basis-frame"><div class="basis-plane-xy"></div><div class="basis-plane-xz"></div></div>
+        </div>
+        <h2>Curvas de Nivel (Descenso de Gradiente)</h2>
+        <div class="loss-landscape"><div class="gd-particle" style="--px:65%;--py:42%;"></div></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

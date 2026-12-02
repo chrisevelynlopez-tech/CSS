@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómputo Paralelo, Nube y MLOps — esto es un título y aquí se pone (Monitoreo de Clústeres GPU/Spark y Model Registry)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/04_computo_paralelo_nube_y_mlops.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>04 · Consola de Cómputo Paralelo, Nube y MLOps</h1>
+    <div class="mlops-dashboard" style="margin-top:1rem;">
+      <section class="mlops-cluster-overview ds-card">
+        <h2>Model Registry (MLflow)</h2>
+        <table class="mlops-registry-table">
+          <thead><tr><th>Modelo</th><th>Versión</th><th>Estado</th><th>Latencia p99</th></tr></thead>
+          <tbody>
+            <tr><td>churn-lgbm</td><td>v4.2</td><td data-stage="production">Activo</td><td class="ds-numeric">18 ms</td></tr>
+            <tr><td>fraud-gnn</td><td>v2.0</td><td data-stage="canary">10% Tráfico</td><td class="ds-numeric">42 ms</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="mlops-cost-cloud ds-card" style="display:grid;place-items:center;">
+        <h2>Uso Promedio GPU</h2>
+        <div class="gpu-donut-gauge" style="--gpu-pct:78;">78%</div>
+      </section>
+      <section class="mlops-workers-matrix ds-card">
+        <h2>Nodos Workers (Cómputo Paralelo)</h2>
+        <div class="workers-rack" style="margin-top:0.75rem;">
+          <div class="worker-node"><strong>gpu-node-01</strong><div>VRAM: 64%</div><div class="worker-mem-bar"><div class="worker-mem-bar__fill" style="--mem-ratio:0.64;"></div></div></div>
+          <div class="worker-node" data-load="saturated"><strong>gpu-node-02</strong><div>VRAM: 96%</div><div class="worker-mem-bar"><div class="worker-mem-bar__fill" style="--mem-ratio:0.96;"></div></div></div>
+          <div class="worker-node" data-load="idle"><strong>gpu-node-03</strong><div>VRAM: 12%</div><div class="worker-mem-bar"><div class="worker-mem-bar__fill" style="--mem-ratio:0.12;"></div></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

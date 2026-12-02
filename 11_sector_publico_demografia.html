@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector Público y Demografía — esto es un título y aquí se pone (Pirámide Poblacional y Mapas Coropléticos SVG)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/11_sector_publico_demografia_y_geoespacial.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>11 · Observatorio de Sector Público, Demografía y Geoespacial</h1>
+    <div class="public-obs-grid" style="margin-top:1rem;">
+      <section class="ds-card">
+        <h2>Pirámide Poblacional (Hombres Izq. / Mujeres Der.)</h2>
+        <div class="population-pyramid" style="margin-top:0.75rem;">
+          <div class="pyramid-cohort-row"><div class="pyramid-side-left"><div class="pyramid-bar-male" style="--pct:0.85;"></div></div><span class="pyramid-age-label">0-14</span><div class="pyramid-side-right"><div class="pyramid-bar-female" style="--pct:0.82;"></div></div></div>
+          <div class="pyramid-cohort-row"><div class="pyramid-side-left"><div class="pyramid-bar-male" style="--pct:0.95;"></div></div><span class="pyramid-age-label">15-29</span><div class="pyramid-side-right"><div class="pyramid-bar-female" style="--pct:0.94;"></div></div></div>
+          <div class="pyramid-cohort-row"><div class="pyramid-side-left"><div class="pyramid-bar-male" style="--pct:0.72;"></div></div><span class="pyramid-age-label">30-49</span><div class="pyramid-side-right"><div class="pyramid-bar-female" style="--pct:0.76;"></div></div></div>
+          <div class="pyramid-cohort-row"><div class="pyramid-side-left"><div class="pyramid-bar-male" style="--pct:0.38;"></div></div><span class="pyramid-age-label">50+</span><div class="pyramid-side-right"><div class="pyramid-bar-female" style="--pct:0.44;"></div></div></div>
+        </div>
+      </section>
+      <section class="ds-card">
+        <h2>Mapa Coroplético por Cuantiles (SVG + CSS)</h2>
+        <svg viewBox="0 0 300 200" style="width:100%;height:auto;margin-top:0.75rem;">
+          <polygon class="choropleth-region" data-quantile="1" points="10,10 140,10 120,95 10,95"/>
+          <polygon class="choropleth-region" data-quantile="3" points="140,10 290,10 290,95 120,95"/>
+          <polygon class="choropleth-region" data-quantile="5" points="10,95 160,95 150,190 10,190"/>
+          <polygon class="choropleth-region" data-quantile="4" points="160,95 290,95 290,190 150,190"/>
+        </svg>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

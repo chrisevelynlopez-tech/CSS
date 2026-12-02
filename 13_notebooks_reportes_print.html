@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notebooks Multi-Kernel y Reportes PDF — esto es un título y aquí se pone (Celdas Python/R/Julia/Scala/SQL y Exportación @media print)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/13_notebooks_documentacion_y_reportes_ejecutivos.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;">
+    <p class="no-print"><a href="../index.html">← Volver al Portal Maestro</a> · Usa <code>Ctrl + P</code> para previsualizar el formato PDF <code>@media print</code>.</p>
+    <article class="notebook-doc" style="margin-top:1rem;">
+      <h1>13 · Notebook Científico Multi-Kernel Reproducible</h1>
+      <section class="nb-cell" data-kernel="python">
+        <pre class="nb-code">import lightgbm as lgb
+model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.03)</pre>
+        <pre class="nb-stdout">AUC-ROC Validación:	0.9421
+Log-Loss:		0.1843</pre>
+      </section>
+      <section class="nb-cell" data-kernel="sql">
+        <pre class="nb-code">SELECT cohorte, COUNT(*) AS n FROM pacientes GROUP BY cohorte;</pre>
+      </section>
+      <section class="nb-cell" data-kernel="julia">
+        <pre class="nb-code">using Optim
+res = optimize(rosenbrock, [0.0, 0.0], BFGS())</pre>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

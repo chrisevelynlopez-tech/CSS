@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio ML y Data Drift — esto es un título y aquí se pone (Matriz de Confusión, SHAP Values y Monitoreo PSI)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/05_laboratorio_ml_evaluacion_y_drift.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>05 · Laboratorio de Machine Learning y Data Drift</h1>
+    <div class="ml-lab-grid" style="margin-top:1rem;">
+      <section class="ds-card">
+        <h2>Matriz de Confusión (3×3)</h2>
+        <div class="confusion-matrix" style="--n-classes:3;margin-top:0.75rem;">
+          <span></span><strong>Pred A</strong><strong>Pred B</strong><strong>Pred C</strong>
+          <strong>Real A</strong><div class="cm-cell" style="--norm-count:0.91;" data-pct="91">910</div><div class="cm-cell" data-match="error" style="--norm-count:0.06;" data-pct="6">60</div><div class="cm-cell" data-match="error" style="--norm-count:0.03;" data-pct="3">30</div>
+          <strong>Real B</strong><div class="cm-cell" data-match="error" style="--norm-count:0.08;" data-pct="8">80</div><div class="cm-cell" style="--norm-count:0.87;" data-pct="87">870</div><div class="cm-cell" data-match="error" style="--norm-count:0.05;" data-pct="5">50</div>
+          <strong>Real C</strong><div class="cm-cell" data-match="error" style="--norm-count:0.02;" data-pct="2">20</div><div class="cm-cell" data-match="error" style="--norm-count:0.04;" data-pct="4">40</div><div class="cm-cell" style="--norm-count:0.94;" data-pct="94">940</div>
+        </div>
+      </section>
+      <section class="ds-card">
+        <h2>Explicabilidad SHAP (Divergente)</h2>
+        <ul class="shap-waterfall" style="margin-top:0.75rem;">
+          <li class="shap-row"><span>antiguedad_meses</span><div class="shap-track"><div class="shap-bar" data-dir="neg" style="--shap-mag:0.72;"></div></div><span class="ds-numeric">-0.41</span></li>
+          <li class="shap-row"><span>tickets_soporte</span><div class="shap-track"><div class="shap-bar" data-dir="pos" style="--shap-mag:0.85;"></div></div><span class="ds-numeric">+0.58</span></li>
+          <li class="shap-row"><span>descuento_activo</span><div class="shap-track"><div class="shap-bar" data-dir="neg" style="--shap-mag:0.35;"></div></div><span class="ds-numeric">-0.19</span></li>
+        </ul>
+        <h3 style="margin-top:1.25rem;">Monitor PSI de Deriva</h3>
+        <div class="drift-feature" data-psi-level="stable" style="padding:0.4rem 0.75rem;margin-top:0.4rem;">edad: PSI 0.04 (Estable)</div>
+        <div class="drift-feature" data-psi-level="critical" style="padding:0.4rem 0.75rem;margin-top:0.4rem;">ingreso_mensual: PSI 0.31 (Crítico)</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector Privado y Mercadotecnia — esto es un título y aquí se pone (Embudo clip-path, Cohortes de Retención y A/B Testing Bayesiano)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/10_sector_privado_mercadotecnia_y_negocio.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>10 · Suite Comercial, Mercadotecnia y Estrategia de Negocio</h1>
+    <div class="biz-strategy-grid" style="margin-top:1rem;">
+      <section class="biz-funnel-card ds-card">
+        <h2>Embudo de Conversión (<code>clip-path</code>)</h2>
+        <ol class="conversion-funnel" style="margin-top:0.75rem;">
+          <li class="funnel-step" style="--top-w:100%;--bot-w:82%;">Impresiones: 100,000</li>
+          <li class="funnel-step" style="--top-w:82%;--bot-w:58%;">Registros: 42,000</li>
+          <li class="funnel-step" style="--top-w:58%;--bot-w:36%;">Suscripción: 14,500</li>
+        </ol>
+      </section>
+      <section class="biz-cohort-card ds-card">
+        <h2>Cohortes de Retención (%)</h2>
+        <table class="cohort-retention-table" style="margin-top:0.75rem;">
+          <thead><tr><th>Cohorte</th><th>M0</th><th>M1</th><th>M2</th><th>M3</th></tr></thead>
+          <tbody>
+            <tr><td>Ene 2026</td><td data-ret="1.0" style="--ret:1.0;">100%</td><td data-ret="0.72" style="--ret:0.72;">72%</td><td data-ret="0.58" style="--ret:0.58;">58%</td><td data-ret="0.49" style="--ret:0.49;">49%</td></tr>
+            <tr><td>Feb 2026</td><td data-ret="1.0" style="--ret:1.0;">100%</td><td data-ret="0.78" style="--ret:0.78;">78%</td><td data-ret="0.65" style="--ret:0.65;">65%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="biz-ab-test-card ds-card">
+        <h2>Test A/B Bayesiano (Probabilidad de Victoria: B = 82%)</h2>
+        <div class="ab-prob-bar" style="margin-top:0.75rem;">
+          <div class="ab-variant-a" style="--p-a:18;"></div>
+          <div class="ab-variant-b" style="--p-b:82;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
