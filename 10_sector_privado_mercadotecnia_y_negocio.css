@@ -1,0 +1,105 @@
+@charset "UTF-8";
+/*
+  <title> 10 — Suite Comercial, Mercadotecnia y Estrategia de Negocio — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: tablero para el sector privado y mercadotecnia: embudos de conversión de consumidores, matriz de segmentación RFM, predicción de abandono Churn, análisis de cohortes de retención mensual y pruebas A/B bayesianas para toma de decisiones ejecutivas) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <ol class="conversion-funnel">, <table class="cohort-retention-table">, <div class="rfm-matrix">
+  #aquí se conecta con Python/R: Lifetimes (BG/NBD, Gamma-Gamma para LTV), K-Means/HDBSCAN para segmentación, PyMC para A/B Testing bayesiano.
+  #aquí se conecta con SQL: Snowflake / BigQuery con funciones de ventana (LAG, LEAD, NTILE(5) OVER) para calcular RFM y retención.
+  #aquí se conecta con JavaScript: filtros por canal de adquisición, segmento demográfico y cálculo dinámico de ROI/CAC/LTV.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.biz-strategy-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.biz-funnel-card { grid-column: span 5; }
+	.biz-cohort-card { grid-column: span 7; }
+	.biz-ab-test-card { grid-column: span 12; }
+
+	@media (max-width: 960px) {
+		.biz-funnel-card,
+		.biz-cohort-card { grid-column: span 12; }
+	}
+}
+
+@layer components {
+	/* ======================================================================
+	   EMBUDO DE CONVERSIÓN (CONVERSION FUNNEL) EN CSS PURO CON clip-path
+	   #aquí va la tasa de conversión paso a paso calculada en SQL
+	   ====================================================================== */
+	.conversion-funnel {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.funnel-step {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+		color: #ffffff;
+		background: var(--cat-1-blue, #2563eb);
+		/* Trapecio simétrico parametrizado por --top-w y --bot-w (%) */
+		clip-path: polygon(
+			calc(50% - (var(--top-w, 100%) / 2)) 0%,
+			calc(50% + (var(--top-w, 100%) / 2)) 0%,
+			calc(50% + (var(--bot-w, 80%) / 2)) 100%,
+			calc(50% - (var(--bot-w, 80%) / 2)) 100%
+		);
+	}
+}
+
+@layer charts {
+	/* ======================================================================
+	   TABLA DE COHORTES DE RETENCIÓN (TRIÁNGULO DE RETENCIÓN M0..M12)
+	   #aquí va el SQL de retención por cohorte de alta mensual
+	   ====================================================================== */
+	.cohort-retention-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+		font-size: 0.82rem;
+	}
+
+	.cohort-retention-table td[data-ret] {
+		padding: 0.45rem;
+		text-align: center;
+		/* Escala secuencial OKLCH: mayor retención = azul más intenso */
+		background-color: oklch(
+			calc(95% - (var(--ret, 0) * 45%))
+			calc(var(--ret, 0) * 0.16)
+			245deg
+		);
+	}
+
+	/* Barra de probabilidad de victoria en Test A/B Bayesiano */
+	.ab-prob-bar {
+		display: flex;
+		height: 26px;
+		border-radius: 0.375rem;
+		overflow: hidden;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ab-variant-a { flex-grow: var(--p-a, 35); background: var(--cat-1-blue, #3b82f6); }
+	.ab-variant-b { flex-grow: var(--p-b, 65); background: var(--cat-3-teal, #10b981); }
+}
+
+@layer states {
+	/* Riesgo de abandono (Churn Prediction Score > 0.75) */
+	[data-churn-risk="high"] {
+		color: var(--state-crit, #dc2626);
+		font-weight: 700;
+	}
+	[data-churn-risk="medium"] { color: var(--state-warn, #d97706); }
+	[data-churn-risk="low"] { color: var(--state-ok, #16a34a); }
+}

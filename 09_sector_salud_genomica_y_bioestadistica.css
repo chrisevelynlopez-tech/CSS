@@ -1,0 +1,123 @@
+@charset "UTF-8";
+/*
+  <title> 09 — Plataforma Analítica del Sector Salud, Bioestadística y Cohortes Clínicas — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: tablero clínico de ciencia de datos para analizar cohortes de pacientes anonimizados, intervalos de confianza en ensayos A/B clínicos, curvas de riesgo Kaplan-Meier, biomarcadores fuera de rango y triaje predictivo hospitalario) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <section class="clinical-cohort-grid">, <table class="biomarker-panel">, <div class="forest-plot">
+  #aquí se conecta con R/Python: R survival::survfit() (Kaplan-Meier / Cox Proportional Hazards), lifelines, Bioconductor, FHIR API.
+  #aquí se conecta con SQL: Omop CDM / PostgreSQL clínico con anonimización k-anonymity y consultas de cohortes longitudinales.
+  #aquí se conecta con JavaScript: filtros interactivos por rango etario, comorbilidades CIE-10 y renderizado de intervalos de confianza.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.health-analytics-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		gap: 1.25rem;
+	}
+}
+
+@layer components {
+	/* Panel de biomarcadores clínicos con intervalos de referencia fisiológicos */
+	.biomarker-row {
+		display: grid;
+		grid-template-columns: 160px 1fr 90px;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--border-subtle, #cbd5e1);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.biomarker-range-track {
+		position: relative;
+		height: 14px;
+		border-radius: 999px;
+		background: var(--bg-elevated, #e2e8f0);
+	}
+
+	/* Zona fisiológica normal [ref_low, ref_high] */
+	.biomarker-normal-band {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--ref-low, 30%);
+		width: calc(var(--ref-high, 70%) - var(--ref-low, 30%));
+		background: color-mix(in oklch, var(--state-ok, #22c55e) 35%, transparent);
+	}
+
+	.biomarker-patient-dot {
+		position: absolute;
+		top: 50%;
+		left: var(--val-pos, 50%);
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--cat-1-blue, #2563eb);
+		transform: translate(-50%, -50%);
+	}
+}
+
+@layer charts {
+	/* ======================================================================
+	   FOREST PLOT (RAZÓN DE RIESGOS / ODDS RATIO CON IC 95%) EN CSS PURO
+	   #aquí va la regresión logística / modelo de riesgos proporcionales de Cox
+	   ====================================================================== */
+	.forest-plot-row {
+		display: grid;
+		grid-template-columns: 180px 1fr 110px;
+		align-items: center;
+		gap: 0.75rem;
+		height: 32px;
+	}
+
+	.forest-axis {
+		position: relative;
+		height: 100%;
+		/* Línea vertical de efecto nulo (HR = 1.0 o OR = 1.0) en el 50% */
+		background: linear-gradient(
+			to right,
+			transparent calc(50% - 1px),
+			var(--text-muted, #64748b) calc(50% - 1px) calc(50% + 1px),
+			transparent calc(50% + 1px)
+		);
+	}
+
+	.forest-ci-line {
+		position: absolute;
+		top: 50%;
+		left: var(--ci-low, 35%);
+		width: calc(var(--ci-high, 65%) - var(--ci-low, 35%));
+		height: 2px;
+		background: var(--text-primary, #0f172a);
+		transform: translateY(-50%);
+	}
+
+	.forest-point-estimate {
+		position: absolute;
+		top: 50%;
+		left: var(--hr-pos, 50%);
+		width: 10px;
+		height: 10px;
+		background: var(--cat-4-purple, #7c3aed);
+		transform: translate(-50%, -50%) rotate(45deg); /* Diamante estadístico */
+	}
+}
+
+@layer states {
+	/* Triaje predictivo y significancia estadística (p-value < 0.05) */
+	[data-triage="red"] {
+		border-left: 5px solid var(--state-crit, #dc2626);
+		background: color-mix(in oklch, var(--state-crit, #dc2626) 10%, transparent);
+	}
+	[data-triage="yellow"] { border-left: 5px solid var(--state-warn, #eab308); }
+	[data-triage="green"] { border-left: 5px solid var(--state-ok, #16a34a); }
+
+	[data-pvalue-sig="true"]::after {
+		content: " *";
+		color: var(--cat-6-crimson, #dc2626);
+		font-weight: 700;
+	}
+}

@@ -1,0 +1,128 @@
+@charset "UTF-8";
+/*
+  <title> 06 — Estudio de Redes Neuronales, Deep Learning y Procesamiento de Lenguaje Natural (NLP) — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: arquitectura visual de capas neuronales CNN/Transformers, inspección de tensores y gradientes, matrices de auto-atención en LLMs, resaltado de tokens BPE y recuperación RAG con citas semánticas) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <div class="nn-architecture">, <div class="attention-heatmap">, <p class="nlp-tokens">, <aside class="rag-context">
+  #aquí se conecta con Python: PyTorch, TensorFlow/JAX, HuggingFace Transformers, LangChain/LlamaIndex, FAISS/pgvector.
+  #aquí se conecta con JavaScript: streaming de tokens SSE (Server-Sent Events) e interactividad de inspección de pesos de atención por cabeza (Head 1..H).
+  #aquí se conecta con SQL/NoSQL: bases vectoriales (Qdrant, Milvus, pgvector en PostgreSQL) para similitud coseno de embeddings.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.dl-nlp-workspace {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 980px) {
+		.dl-nlp-workspace { grid-template-columns: 1fr; }
+	}
+}
+
+@layer components {
+	/* ======================================================================
+	   DIAGRAMA DE ARQUITECTURA DE RED NEURONAL PROFUNDA
+	   #aquí va la topología del grafo computacional (Input -> Dense/Conv -> Attention -> Softmax)
+	   ====================================================================== */
+	.nn-architecture {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		overflow-x: auto;
+		padding: 1.25rem;
+	}
+
+	.nn-layer-col {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.75rem;
+		border: 1px solid var(--border-subtle, #475569);
+		border-radius: 0.5rem;
+		background: var(--bg-surface, #1e293b);
+	}
+
+	.nn-neuron {
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		border: 2px solid var(--cat-1-blue, #38bdf8);
+		/* Activación ReLU / Sigmoid mapeada a opacidad/luminosidad */
+		background: color-mix(in oklch, var(--cat-4-purple, #a855f7) calc(var(--act, 0.5) * 100%), transparent);
+	}
+
+	/* ======================================================================
+	   INSPECTOR DE TOKENIZACIÓN Y ENTIDADES NOMBRADAS (NER / BPE TOKENS)
+	   #aquí va el algoritmo BPE (Byte-Pair Encoding) / WordPiece y modelo NER
+	   ====================================================================== */
+	.nlp-token-stream {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		line-height: 2;
+		padding: 1rem;
+		background: var(--bg-elevated, #0f172a);
+		border-radius: 0.5rem;
+	}
+
+	.nlp-token {
+		padding: 0.1rem 0.4rem;
+		border-radius: 0.25rem;
+		border: 1px solid color-mix(in oklch, var(--cat-1-blue, #38bdf8) 40%, transparent);
+		/* Probabilidad log-softmax del token mapeada a fondo */
+		background: color-mix(in oklch, var(--cat-3-teal, #14b8a6) calc(var(--prob, 0.3) * 45%), transparent);
+	}
+
+	/* Etiquetas de Entidades Nombradas (NER: PERSON, ORG, LOC, DATE) */
+	.nlp-token[data-ner]::after {
+		content: " " attr(data-ner);
+		font-size: 0.65rem;
+		font-weight: 700;
+		vertical-align: super;
+		opacity: 0.85;
+	}
+
+	.nlp-token[data-ner="ORG"] { border-color: var(--cat-2-orange, #f97316); }
+	.nlp-token[data-ner="PER"] { border-color: var(--cat-4-purple, #c084fc); }
+	.nlp-token[data-ner="METRIC"] { border-color: var(--cat-3-teal, #2dd4bf); }
+}
+
+@layer charts {
+	/* ======================================================================
+	   MAPA DE AUTO-ATENCIÓN DE TRANSFORMERS (Q * K^T / sqrt(d_k))
+	   #aquí va la matriz de pesos softmax(QK^T / sqrt(d_k)) de cada cabeza
+	   ====================================================================== */
+	.attention-heatmap {
+		display: grid;
+		grid-template-columns: repeat(var(--seq-len, 8), minmax(28px, 1fr));
+		gap: 2px;
+	}
+
+	.attention-weight {
+		aspect-ratio: 1;
+		border-radius: 2px;
+		background: oklch(
+			calc(22% + (var(--attn, 0) * 65%))
+			calc(0.05 + (var(--attn, 0) * 0.18))
+			295deg
+		);
+		transition: transform 120ms ease;
+	}
+
+	.attention-weight:hover {
+		transform: scale(1.2);
+		outline: 2px solid #ffffff;
+		z-index: 3;
+	}
+}
+
+@layer states {
+	/* Estado de gradientes durante entrenamiento (Vanishing / Exploding Gradient) */
+	.nn-layer-col[data-grad="vanishing"] { border-color: var(--state-warn, #eab308); opacity: 0.7; }
+	.nn-layer-col[data-grad="exploding"] { border-color: var(--state-crit, #ef4444); }
+}

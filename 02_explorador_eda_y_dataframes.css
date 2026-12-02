@@ -1,0 +1,227 @@
+@charset "UTF-8";
+/*
+  <title> 02 — Estudio de Análisis Exploratorio de Datos (EDA) y DataFrames — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: interfaz para inspeccionar tablas masivas tipo Pandas/Polars/DataFrames, detectar valores nulos NaN, outliers estadísticos, histogramas CSS puros, boxplots de Tukey y matrices de correlación) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <table class="eda-dataframe">, <div class="eda-histogram">, <div class="eda-boxplot">, <section class="eda-corr-matrix">
+  #aquí se conecta con Python/R/Julia: pandas.DataFrame.describe(), polars.DataFrame, scipy.stats, ydata-profiling generan los atributos data-dtype, data-null, data-zscore y variables --pct / --corr.
+  #aquí se conecta con SQL: DuckDB / PostgreSQL ejecutan SELECT COUNT(*), PERCENTILE_CONT(0.5) sobre millones de filas y devuelven resúmenes paginados.
+  #aquí se conecta con JavaScript: virtual scrolling del viewport de la tabla y actualización dinámica de --min, --q1, --median, --q3, --max.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.eda-workspace {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+		gap: var(--sp-4, 1.5rem);
+	}
+
+	.eda-summary-strip {
+		grid-column: 1 / -1; /* Ocupa de la primera a la última línea del Grid */
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--sp-3, 1rem);
+	}
+
+	.eda-kpi {
+		flex: 1 1 180px; /* Ecuación Flexbox: crece equitativamente desde base 180px */
+		background: var(--bg-surface, #ffffff);
+		border: 1px solid var(--border-subtle, #cbd5e1);
+		border-radius: 0.5rem;
+		padding: 1rem;
+	}
+}
+
+@layer components {
+	/* Contenedor scrollable para DataFrames anchos (100+ columnas) */
+	.eda-dataframe-wrap {
+		grid-column: 1 / -1;
+		max-height: 65dvh;
+		overflow: auto;
+		border: 1px solid var(--border-subtle, #cbd5e1);
+		border-radius: 0.5rem;
+		background: var(--bg-surface, #ffffff);
+	}
+
+	/* Complejidad de renderizado O(n) con table-layout: fixed */
+	.eda-dataframe {
+		width: max-content;
+		min-width: 100%;
+		border-collapse: separate;
+		border-spacing: 0;
+		table-layout: fixed;
+		font-size: 0.85rem;
+	}
+
+	.eda-dataframe th,
+	.eda-dataframe td {
+		width: 14ch; /* 14 dígitos numéricos exactos por columna */
+		padding: 0.45rem 0.75rem;
+		border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+		border-right: 1px solid var(--border-subtle, #e2e8f0);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* Encabezados y columna índice congelados con position: sticky */
+	.eda-dataframe thead th {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		background: var(--bg-elevated, #f1f5f9);
+		text-align: left;
+	}
+
+	.eda-dataframe tbody th[scope="row"] {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		background: var(--bg-elevated, #f8fafc);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Pseudo-elemento ::after muestra el tipo de dato inferido del esquema */
+	.eda-dataframe thead th[data-dtype]::after {
+		content: " [" attr(data-dtype) "]";
+		font-size: 0.72em;
+		opacity: 0.7;
+		font-family: monospace;
+	}
+
+	/* Resaltado de fila completa al inspeccionar observación */
+	.eda-dataframe tbody tr:hover td {
+		background-color: color-mix(in oklch, var(--cat-1-blue, #2563eb) 10%, transparent);
+	}
+}
+
+@layer charts {
+	/* ======================================================================
+	   HISTOGRAMA DE DISTRIBUCIÓN EN CSS PURO
+	   #aquí va el algoritmo de binning (Freedman-Diaconis / Sturges) en Python/R
+	   HTML provee cada barra con style="--freq: 0.68;"
+	   ====================================================================== */
+	.eda-histogram {
+		display: flex;
+		align-items: flex-end;
+		gap: 2px;
+		height: 160px;
+		padding-top: 1rem;
+		border-bottom: 2px solid var(--text-muted, #64748b);
+		background-image: repeating-linear-gradient(
+			to top,
+			transparent 0 calc(25% - 1px),
+			color-mix(in oklch, var(--border-subtle, #cbd5e1) 60%, transparent) calc(25% - 1px) 25%
+		);
+	}
+
+	.eda-histogram__bin {
+		flex: 1 1 0;
+		height: calc(var(--freq, 0) * 100%);
+		background: var(--cat-1-blue, #3b82f6);
+		border-radius: 2px 2px 0 0;
+		transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms;
+	}
+
+	.eda-histogram__bin:hover {
+		transform: scaleY(1.03);
+		transform-origin: bottom;
+		background: var(--cat-2-orange, #f97316);
+	}
+
+	/* ======================================================================
+	   DIAGRAMA DE CAJA Y BIGOTES (BOXPLOT DE TUKEY) EN CSS PURO
+	   #aquí va el cálculo de cuartiles Q1, Mediana Q2, Q3 y bigotes [Q1-1.5*IQR, Q3+1.5*IQR]
+	   ====================================================================== */
+	.eda-boxplot {
+		position: relative;
+		height: 44px;
+		margin: 1rem 0;
+	}
+
+	/* Bigote completo (min_whisker a max_whisker en %) */
+	.eda-boxplot__whisker {
+		position: absolute;
+		top: 50%;
+		left: var(--w-min, 10%);
+		width: calc(var(--w-max, 90%) - var(--w-min, 10%)); /* Espacios obligatorios alrededor de - */
+		height: 2px;
+		background: var(--text-primary, #0f172a);
+		transform: translateY(-50%);
+	}
+
+	/* Caja IQR (Q1 a Q3) */
+	.eda-boxplot__iqr {
+		position: absolute;
+		top: 6px;
+		bottom: 6px;
+		left: var(--q1, 25%);
+		width: calc(var(--q3, 75%) - var(--q1, 25%));
+		background: color-mix(in oklch, var(--cat-3-teal, #0d9488) 35%, transparent);
+		border: 2px solid var(--cat-3-teal, #0d9488);
+	}
+
+	/* Línea de la Mediana (Q2) */
+	.eda-boxplot__median {
+		position: absolute;
+		top: 4px;
+		bottom: 4px;
+		left: var(--q2, 50%);
+		width: 3px;
+		background: var(--cat-6-crimson, #dc2626);
+	}
+
+	/* ======================================================================
+	   MATRIZ DE CORRELACIÓN DE PEARSON / SPEARMAN (HEATMAP)
+	   #aquí va el cálculo de matriz R_ij in [-1, 1] con df.corr()
+	   HTML asigna --corr: -0.82 a 0.95 en cada celda
+	   ====================================================================== */
+	.eda-corr-matrix {
+		display: grid;
+		grid-template-columns: repeat(var(--n-vars, 6), minmax(48px, 1fr));
+		gap: 2px;
+	}
+
+	.eda-corr-cell {
+		aspect-ratio: 1 / 1;
+		display: grid;
+		place-items: center;
+		font-size: 0.78rem;
+		font-variant-numeric: tabular-nums;
+		/* Interpolación lineal en espacio perceptual OKLCH según signo de correlación */
+		background-color: oklch(
+			calc(95% - (abs(var(--corr, 0)) * 42%))
+			calc(abs(var(--corr, 0)) * 0.20)
+			var(--corr-hue, 250deg)
+		);
+	}
+
+	.eda-corr-cell[data-sign="neg"] { --corr-hue: 25deg; }
+	.eda-corr-cell[data-sign="pos"] { --corr-hue: 250deg; }
+}
+
+@layer states {
+	/* Detección visual inmediata de valores nulos (NaN / NULL / Missing) */
+	.eda-dataframe td[data-null="true"] {
+		background: repeating-linear-gradient(
+			-45deg,
+			color-mix(in oklch, var(--state-warn, #eab308) 16%, transparent) 0 6px,
+			transparent 6px 12px
+		);
+		color: var(--text-muted, #64748b);
+		font-style: italic;
+	}
+
+	.eda-dataframe td[data-null="true"]::before {
+		content: "NaN";
+	}
+
+	/* Alerta visual de Outliers extremos |Z| > 3 */
+	.eda-dataframe td[data-outlier="extreme"] {
+		background-color: color-mix(in oklch, var(--state-crit, #dc2626) 18%, transparent);
+		color: var(--state-crit, #dc2626);
+		font-weight: 700;
+	}
+}

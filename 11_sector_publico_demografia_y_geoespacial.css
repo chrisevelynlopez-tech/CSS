@@ -1,0 +1,104 @@
+@charset "UTF-8";
+/*
+  <title> 11 — Observatorio de Sector Público, Demografía y Analítica Geoespacial — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: plataforma gubernamental y demográfica para visualizar pirámides poblacionales por edad y sexo, tasas de incidencia regional, índices de desarrollo y desigualdad, y mapas coropléticos SVG estilizados mediante CSS puro) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <div class="population-pyramid">, <svg class="choropleth-map">, <table class="census-indicators">
+  #aquí se conecta con Python/R: GeoPandas, Shapely, PySAL (Autocorrelación espacial de Moran), datos censales INEGI / ONU.
+  #aquí se conecta con SQL: PostGIS (ST_Contains, ST_Buffer, índices espaciales GIST) para agregaciones por municipio/estado.
+  #aquí se conecta con JavaScript: Leaflet / MapLibre / D3-geo que asignan atributos data-quantile="1..5" y --rate a polígonos y barras.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.public-obs-grid {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 960px) {
+		.public-obs-grid { grid-template-columns: 1fr; }
+	}
+}
+
+@layer components {
+	/* ======================================================================
+	   PIRÁMIDE POBLACIONAL DEMOGRÁFICA EN CSS PURO
+	   #aquí va el cálculo censal de distribución por grupo quinquenal y sexo
+	   ====================================================================== */
+	.population-pyramid {
+		display: flex;
+		flex-direction: column-reverse; /* De 0-4 años abajo hasta 85+ años arriba */
+		gap: 3px;
+	}
+
+	.pyramid-cohort-row {
+		display: grid;
+		grid-template-columns: 1fr 64px 1fr;
+		align-items: center;
+		gap: 0.4rem;
+		height: 22px;
+		font-size: 0.78rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.pyramid-age-label {
+		text-align: center;
+		font-weight: 600;
+		color: var(--text-muted, #64748b);
+	}
+
+	.pyramid-side-left {
+		display: flex;
+		justify-content: flex-end; /* Crece desde el centro hacia la izquierda */
+		height: 100%;
+	}
+
+	.pyramid-side-right {
+		display: flex;
+		justify-content: flex-start; /* Crece desde el centro hacia la derecha */
+		height: 100%;
+	}
+
+	.pyramid-bar-male {
+		width: calc(var(--pct, 5) * 100%);
+		background: var(--cat-1-blue, #2563eb);
+		border-radius: 3px 0 0 3px;
+	}
+
+	.pyramid-bar-female {
+		width: calc(var(--pct, 5) * 100%);
+		background: var(--cat-4-purple, #9333ea);
+		border-radius: 0 3px 3px 0;
+	}
+}
+
+@layer charts {
+	/* ======================================================================
+	   ESCALA COROPLÉTICA DE 5 CUANTILES PARA MAPAS POLIGONALES (GeoJSON/SVG)
+	   #aquí va el algoritmo Fisher-Jenks Natural Breaks o cuantiles en PySAL
+	   ====================================================================== */
+	.choropleth-region {
+		stroke: var(--bg-canvas, #ffffff);
+		stroke-width: 1px;
+		transition: fill 200ms ease, stroke-width 150ms ease;
+	}
+
+	.choropleth-region[data-quantile="1"] { fill: oklch(92% 0.04 175); }
+	.choropleth-region[data-quantile="2"] { fill: oklch(80% 0.08 175); }
+	.choropleth-region[data-quantile="3"] { fill: oklch(68% 0.12 175); }
+	.choropleth-region[data-quantile="4"] { fill: oklch(54% 0.14 175); }
+	.choropleth-region[data-quantile="5"] { fill: oklch(40% 0.14 175); }
+
+	.choropleth-region:hover {
+		stroke: var(--text-primary, #0f172a);
+		stroke-width: 2.5px;
+	}
+}
+
+@layer states {
+	/* Indicadores de política pública / alerta demográfica */
+	[data-inequality="critical"] { border-left: 4px solid var(--cat-6-crimson, #dc2626); }
+}

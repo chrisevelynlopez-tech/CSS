@@ -1,0 +1,127 @@
+@charset "UTF-8";
+/*
+  <title> 05 — Laboratorio de Machine Learning, Evaluación de Modelos y Data Drift — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: tablero para comparar modelos supervisados y no supervisados, inspeccionar matrices de confusión NxN, barras divergentes de explicabilidad SHAP, curvas ROC-AUC, calibración de probabilidades y alertas de deriva estadística PSI / Kolmogorov-Smirnov en producción) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <div class="confusion-matrix">, <ul class="shap-waterfall">, <section class="drift-monitor">
+  #aquí se conecta con Python/R/Julia: scikit-learn, XGBoost, LightGBM, SHAP, EvidentlyAI, River (cálculo de PSI, KS-test, Wasserstein distance).
+  #aquí se conecta con JavaScript: sliders de umbral de decisión (threshold 0.0..1.0) que recalculan TP/FP/FN/TN en tiempo real y actualizan --cell-intensity.
+  #aquí se conecta con SQL: Feature Store (Feast / Tecton / BigQuery) comparando distribución de entrenamiento vs inferencia.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.ml-lab-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+		gap: 1.25rem;
+	}
+}
+
+@layer components {
+	/* ======================================================================
+	   MATRIZ DE CONFUSIÓN K x K
+	   #aquí va el algoritmo de clasificación (Random Forest / XGBoost / SVM)
+	   ====================================================================== */
+	.confusion-matrix {
+		display: grid;
+		grid-template-columns: auto repeat(var(--n-classes, 3), minmax(72px, 1fr));
+		gap: 4px;
+		align-items: stretch;
+	}
+
+	.cm-cell {
+		padding: 0.75rem 0.5rem;
+		border-radius: 0.375rem;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+		/* Diagonal principal (Verdaderos Positivos/Negativos) en azul OKLCH */
+		background-color: oklch(
+			calc(95% - (var(--norm-count, 0) * 45%))
+			calc(var(--norm-count, 0) * 0.16)
+			250deg
+		);
+	}
+
+	/* Errores fuera de la diagonal (Falsos Positivos / Falsos Negativos) en carmesí */
+	.cm-cell[data-match="error"] {
+		background-color: oklch(
+			calc(96% - (var(--norm-count, 0) * 42%))
+			calc(var(--norm-count, 0) * 0.20)
+			25deg
+		);
+	}
+
+	.cm-cell::after {
+		content: " (" attr(data-pct) "%)";
+		display: block;
+		font-size: 0.72rem;
+		opacity: 0.78;
+	}
+}
+
+@layer charts {
+	/* ======================================================================
+	   GRÁFICO DIVERGENTE DE IMPORTANCIA DE VARIABLES (SHAP VALUES)
+	   #aquí va el algoritmo TreeSHAP / KernelSHAP calculando phi_i en Python
+	   --shap toma valores normalizados entre -1 y 1; eje central en el 50%
+	   ====================================================================== */
+	.shap-waterfall {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.shap-row {
+		display: grid;
+		grid-template-columns: 160px 1fr 70px;
+		align-items: center;
+		gap: 0.75rem;
+		font-size: 0.85rem;
+	}
+
+	.shap-track {
+		position: relative;
+		height: 20px;
+		background: linear-gradient(
+			to right,
+			transparent calc(50% - 1px),
+			var(--text-muted, #64748b) calc(50% - 1px) calc(50% + 1px),
+			transparent calc(50% + 1px)
+		);
+	}
+
+	/* Contribución positiva hacia la derecha desde el 50% */
+	.shap-bar[data-dir="pos"] {
+		position: absolute;
+		left: 50%;
+		top: 2px;
+		bottom: 2px;
+		width: calc(var(--shap-mag, 0.25) * 50%);
+		background: var(--cat-6-crimson, #ef4444); /* Convención estándar SHAP: rojo = empuja predicción arriba */
+		border-radius: 0 3px 3px 0;
+	}
+
+	/* Contribución negativa hacia la izquierda desde el 50% */
+	.shap-bar[data-dir="neg"] {
+		position: absolute;
+		right: 50%;
+		top: 2px;
+		bottom: 2px;
+		width: calc(var(--shap-mag, 0.25) * 50%);
+		background: var(--cat-1-blue, #3b82f6); /* Azul = empuja predicción abajo */
+		border-radius: 3px 0 0 3px;
+	}
+}
+
+@layer states {
+	/* Monitor de Data Drift (Population Stability Index PSI) */
+	.drift-feature[data-psi-level="stable"] { border-left: 4px solid var(--state-ok, #22c55e); }
+	.drift-feature[data-psi-level="moderate"] { border-left: 4px solid var(--state-warn, #f59e0b); }
+	.drift-feature[data-psi-level="critical"] {
+		border-left: 4px solid var(--state-crit, #ef4444);
+		background: color-mix(in oklch, var(--state-crit, #ef4444) 10%, transparent);
+	}
+}

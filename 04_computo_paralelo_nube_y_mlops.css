@@ -1,0 +1,131 @@
+@charset "UTF-8";
+/*
+  <title> 04 — Consola de Cómputo Paralelo, Nube y MLOps — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: monitoreo de clústeres distribuidos Apache Spark / Ray / Dask, utilización de núcleos CPU/GPU/VRAM, nodos Kubernetes en la nube, latencia p95/p99 de endpoints de inferencia y registro de artefactos MLflow) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <section class="cluster-grid">, <div class="gpu-gauge">, <ol class="mlops-stage-bar">
+  #aquí se conecta con Python/Scala/Java: PySpark, Ray, Dask, CUDA/cuDF, MLflow Tracking, Kubeflow.
+  #aquí se conecta con JavaScript: Prometheus/Grafana WebSockets que actualizan --util, --vram-pct y data-pod-state cada 2s.
+  #aquí se conecta con SQL/NoSQL: TimescaleDB / Prometheus TSDB para métricas históricas de latencia y throughput.
+*/
+
+@layer layout, components, charts, states;
+
+@layer layout {
+	.mlops-dashboard {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.mlops-cluster-overview { grid-column: span 8; }
+	.mlops-cost-cloud { grid-column: span 4; }
+	.mlops-workers-matrix { grid-column: span 12; }
+
+	@media (max-width: 1024px) {
+		.mlops-cluster-overview,
+		.mlops-cost-cloud { grid-column: span 12; }
+	}
+}
+
+@layer components {
+	/* Matriz de nodos trabajadores (Workers / GPUs en cómputo paralelo) */
+	.workers-rack {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		gap: 0.75rem;
+	}
+
+	.worker-node {
+		padding: 0.75rem;
+		border-radius: 0.5rem;
+		background: var(--bg-surface, #1e293b);
+		border: 1px solid var(--border-subtle, #334155);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Barra de memoria VRAM / RAM ejecutada por composición GPU */
+	.worker-mem-bar {
+		height: 8px;
+		border-radius: 999px;
+		background: var(--bg-elevated, #0f172a);
+		overflow: hidden;
+		margin-top: 0.5rem;
+	}
+
+	.worker-mem-bar__fill {
+		height: 100%;
+		width: 100%;
+		transform-origin: left center;
+		/* scaleX() corre en GPU sin provocar Reflow del navegador */
+		transform: scaleX(var(--mem-ratio, 0.5));
+		background: linear-gradient(90deg, var(--cat-3-teal, #14b8a6), var(--cat-2-orange, #f97316));
+		transition: transform 250ms ease-out;
+	}
+
+	/* Tabla de registro de modelos (Model Registry: Staging -> Canary -> Production) */
+	.mlops-registry-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+
+	.mlops-registry-table th,
+	.mlops-registry-table td {
+		padding: 0.6rem 0.8rem;
+		border-bottom: 1px solid var(--border-subtle, #334155);
+	}
+
+	[data-stage="production"]::before {
+		content: "PROD ";
+		padding: 0.15rem 0.45rem;
+		border-radius: 0.25rem;
+		background: var(--state-ok, #16a34a);
+		color: #ffffff;
+		font-size: 0.7rem;
+		font-weight: 700;
+	}
+
+	[data-stage="canary"]::before {
+		content: "CANARY ";
+		padding: 0.15rem 0.45rem;
+		border-radius: 0.25rem;
+		background: var(--cat-5-amber, #eab308);
+		color: #000000;
+		font-size: 0.7rem;
+		font-weight: 700;
+	}
+}
+
+@layer charts {
+	/* Medidor radial de GPU en CSS puro con conic-gradient + mask */
+	.gpu-donut-gauge {
+		width: 120px;
+		aspect-ratio: 1 / 1;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+		background: conic-gradient(
+			var(--cat-1-blue, #3b82f6) 0 calc(var(--gpu-pct, 65) * 1%),
+			var(--bg-elevated, #1e293b) calc(var(--gpu-pct, 65) * 1%) 100%
+		);
+		/* Recorte circular interior para convertir pastel en dona */
+		-webkit-mask: radial-gradient(farthest-side, transparent 62%, #000 63%);
+		mask: radial-gradient(farthest-side, transparent 62%, #000 63%);
+	}
+}
+
+@layer states {
+	/* #aquí va el algoritmo de detección de cuellos de botella (OOM / Straggler nodes en Spark) */
+	.worker-node[data-load="saturated"] {
+		border-color: var(--state-crit, #ef4444);
+		background: color-mix(in oklch, var(--state-crit, #ef4444) 12%, var(--bg-surface, #1e293b));
+	}
+
+	.worker-node[data-load="idle"] {
+		opacity: 0.6;
+		border-style: dashed;
+	}
+}

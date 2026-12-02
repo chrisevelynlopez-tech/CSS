@@ -1,0 +1,212 @@
+@charset "UTF-8";
+/*
+  <title> 01 — Sistema de Diseño Base para Ciencia de Datos — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: arquitectura central de tokens matemáticos, paletas perceptualmente uniformes OKLCH accesibles para daltonismo, tipografía tabular para matrices y reglas de cascada @layer compartidas por todas las aplicaciones de un Ingeniero en Ciencia de Datos Senior) </title>
+
+  SOLO CSS PURO: Este archivo define el núcleo visual y matemático sin HTML ni JavaScript.
+  #aquí se conecta con HTML5: cualquier documento HTML5 (<main>, <table>, <section>, <data>) enlaza esta hoja primero con <link rel="stylesheet" href="01_fundamentos_y_sistema_diseno_ds.css">
+  #aquí se conecta con JavaScript: JS puede leer o sobrescribir estos tokens vía document.documentElement.style.setProperty('--token', valor)
+  #aquí se conecta con Python/R/Julia/Scala: los backends analíticos generan atributos data-* en el HTML para activar las escalas cromáticas y alertas aquí definidas.
+*/
+
+/* ==========================================================================
+   1. ORDEN TOPOLÓGICO DE CASCADA (@layer)
+   Matemática: establece un orden estricto entre grupos de reglas antes de
+   evaluar el vector de especificidad (a, b, c) en N^3.
+   ========================================================================== */
+@layer reset, tokens, layout, components, charts, states, utilities;
+
+/* ==========================================================================
+   2. PROPIEDADES TIPADAS (@property) PARA ANIMAR DATOS NUMÉRICOS EN CSS PURO
+   ========================================================================== */
+@property --ds-progress-pct {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --ds-metric-hue {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 250deg;
+}
+
+/* ==========================================================================
+   3. RESET DE INGENIERÍA (@layer reset)
+   Nota granular: el selector universal * tiene especificidad (0, 0, 0).
+   Las tabulaciones (\t) indentan por legibilidad; el lexer las colapsa.
+   ========================================================================== */
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box; /* W_total = width exacto sin desbordar por padding/border */
+		margin: 0;
+		padding: 0;
+	}
+
+	html {
+		font-size: 16px; /* Base 1rem = 16px (1/96 in de referencia CSS) */
+		color-scheme: light dark;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		min-height: 100dvh; /* Dynamic Viewport Height: evita saltos con barras móviles */
+		font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		line-height: 1.5;
+		background-color: var(--bg-canvas);
+		color: var(--text-primary);
+	}
+}
+
+/* ==========================================================================
+   4. TOKENS MATEMÁTICOS Y COLORIMETRÍA OKLCH (@layer tokens)
+   Uso en Ciencia de Datos: OKLCH mantiene luminosidad perceptual constante L
+   para no crear falsos clusters visuales en mapas de calor y gráficas.
+   ========================================================================== */
+@layer tokens {
+	:root {
+		/* Superficies y texto (modo claro científico de alto contraste) */
+		--bg-canvas: oklch(98% 0.005 250);
+		--bg-surface: oklch(100% 0 0);
+		--bg-elevated: oklch(95% 0.01 250);
+		--border-subtle: oklch(86% 0.015 250);
+		--text-primary: oklch(20% 0.02 255);
+		--text-muted: oklch(48% 0.02 255);
+
+		/* Paleta categórica Okabe-Ito adaptada a OKLCH (segura para deuteranopía/protanopía) */
+		--cat-1-blue: oklch(58% 0.16 250);
+		--cat-2-orange: oklch(68% 0.18 55);
+		--cat-3-teal: oklch(64% 0.13 175);
+		--cat-4-purple: oklch(58% 0.16 315);
+		--cat-5-amber: oklch(78% 0.16 90);
+		--cat-6-crimson: oklch(56% 0.21 25);
+
+		/* Escala divergente perceptual (-1 a +1 para correlaciones y SHAP values) */
+		--div-neg-strong: oklch(52% 0.20 25);
+		--div-neg-mild: oklch(76% 0.11 25);
+		--div-neutral: oklch(96% 0.005 250);
+		--div-pos-mild: oklch(76% 0.11 250);
+		--div-pos-strong: oklch(52% 0.20 250);
+
+		/* Semántica operacional MLOps / Producción */
+		--state-ok: oklch(62% 0.17 150);
+		--state-warn: oklch(75% 0.17 75);
+		--state-crit: oklch(55% 0.22 25);
+
+		/* Tipografía fluida con clamp(min, pendiente*vw + intercepto, max) */
+		--fs-h1: clamp(1.35rem, 1.1rem + 1.2vw, 2.25rem);
+		--fs-h2: clamp(1.1rem, 0.95rem + 0.6vw, 1.5rem);
+		--fs-mono: 0.875rem;
+
+		/* Espaciado modular geométrico (razón phi ≈ 1.5 sobre base 0.5rem) */
+		--sp-1: 0.25rem;
+		--sp-2: 0.5rem;
+		--sp-3: 1rem;
+		--sp-4: 1.5rem;
+		--sp-5: 2.25rem;
+		--radius-md: 0.5rem;
+		--radius-lg: 0.75rem;
+
+		/* Ancho de tabulación para código Python, R, Julia, Scala, SQL y TSV */
+		--code-tab-size: 4;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg-canvas: oklch(16% 0.015 255);
+			--bg-surface: oklch(21% 0.018 255);
+			--bg-elevated: oklch(26% 0.022 255);
+			--border-subtle: oklch(34% 0.02 255);
+			--text-primary: oklch(93% 0.01 250);
+			--text-muted: oklch(70% 0.02 250);
+			--div-neutral: oklch(24% 0.015 255);
+		}
+	}
+}
+
+/* ==========================================================================
+   5. COMPONENTES BASE TRANSVERSALES (@layer components)
+   ========================================================================== */
+@layer components {
+	/* Tipografía numérica tabular: indispensable para alinear columnas estadísticas */
+	.ds-numeric,
+	td[data-dtype="float"],
+	td[data-dtype="int"],
+	data {
+		font-variant-numeric: tabular-nums lining-nums;
+		font-feature-settings: "tnum" 1, "lnum" 1;
+		text-align: right;
+	}
+
+	/* Bloques de código (Python/R/Julia/Scala/SQL) con control estricto de tabs y espacios */
+	.ds-code-block {
+		font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+		font-size: var(--fs-mono);
+		white-space: pre; /* Conserva cada espacio U+0020 y tab \t del código fuente */
+		tab-size: var(--code-tab-size); /* Cada \t salta al siguiente múltiplo de 4 caracteres */
+		overflow-x: auto;
+		padding: var(--sp-3);
+		background: var(--bg-elevated);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-md);
+	}
+
+	/* Shell responsivo maestro con CSS Grid */
+	.ds-app-shell {
+		display: grid;
+		grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+		grid-template-rows: auto 1fr auto;
+		grid-template-areas:
+			"topbar  topbar"
+			"sidebar main"
+			"footer  footer";
+		min-height: 100dvh;
+		gap: var(--sp-3);
+		padding: var(--sp-3);
+	}
+
+	.ds-topbar { grid-area: topbar; }
+	.ds-sidebar { grid-area: sidebar; }
+	.ds-main {
+		grid-area: main;
+		min-width: 0; /* Evita que tablas o pre rompan el track 1fr */
+		container-type: inline-size; /* Habilita @container para widgets internos */
+	}
+	.ds-footer { grid-area: footer; }
+
+	@media (max-width: 900px) {
+		.ds-app-shell {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"topbar"
+				"sidebar"
+				"main"
+				"footer";
+		}
+	}
+
+	.ds-card {
+		background: var(--bg-surface);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg);
+		padding: var(--sp-4);
+		container-type: inline-size;
+	}
+
+	/* Selector relacional :has() — Si una tarjeta contiene una alerta crítica, marca toda la tarjeta */
+	.ds-card:has([data-severity="critical"]) {
+		border-color: var(--state-crit);
+		box-shadow: 0 0 0 2px color-mix(in oklch, var(--state-crit) 25%, transparent);
+	}
+}
+
+/* ==========================================================================
+   6. ESTADOS REACTIVOS POR ATRIBUTOS HTML (@layer states)
+   #aquí va el resultado del algoritmo de validación (Great Expectations / Pandera)
+   ========================================================================== */
+@layer states {
+	[data-status="healthy"] { color: var(--state-ok); }
+	[data-status="warning"] { color: var(--state-warn); }
+	[data-status="critical"] { color: var(--state-crit); font-weight: 700; }
+}

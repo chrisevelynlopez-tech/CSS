@@ -1,0 +1,119 @@
+@charset "UTF-8";
+/*
+  <title> 13 — Entorno de Notebooks Científicos Reproducibles y Reportes Ejecutivos (@media print) — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: interfaz estilo Jupyter/Quarto/RMarkdown para celdas de código Python, R, Julia, Java y Scala con salidas tabulares, logs con tabulaciones exactas, ecuaciones y reglas de paginación @media print para exportar informes ejecutivos PDF sin cortes feos) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <article class="notebook-doc">, <section class="nb-cell">, <pre class="nb-stdout">, <div class="nb-markdown">
+  #aquí se conecta con Python/R/Julia/Java/Scala: JupyterLab, Quarto, RMarkdown, Pluto.jl, Apache Zeppelin (kernels multi-lenguaje).
+  #aquí se conecta con JavaScript: ejecución de celdas vía WebSockets contra el kernel, KaTeX/MathJax para fórmulas LaTeX y botón window.print().
+  #aquí se conecta con SQL: celdas mágicas %%sql que devuelven DataFrames renderizados dentro de .nb-output.
+*/
+
+@layer layout, notebook, print;
+
+@layer layout {
+	.notebook-doc {
+		max-width: 960px;
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		counter-reset: cell-exec;
+	}
+}
+
+@layer notebook {
+	.nb-cell {
+		counter-increment: cell-exec;
+		display: grid;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 0.75rem;
+		align-items: start;
+	}
+
+	/* Prefijo clásico In [1]: / Out [1]: generado 100% en CSS puro */
+	.nb-cell::before {
+		content: "In [" counter(cell-exec) "]:";
+		font-family: monospace;
+		font-size: 0.8rem;
+		color: var(--cat-1-blue, #3b82f6);
+		text-align: right;
+		padding-top: 0.65rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.nb-cell[data-kernel="r"]::before { color: var(--cat-3-teal, #0d9488); }
+	.nb-cell[data-kernel="julia"]::before { color: var(--cat-4-purple, #9333ea); }
+	.nb-cell[data-kernel="scala"]::before { color: var(--cat-6-crimson, #dc2626); }
+	.nb-cell[data-kernel="sql"]::before { color: var(--cat-2-orange, #ea580c); }
+
+	.nb-code {
+		font-family: "JetBrains Mono", monospace;
+		font-size: 0.86rem;
+		white-space: pre;
+		tab-size: 4; /* Respeta indentación de 4 caracteres en Python/Scala/Julia */
+		overflow-x: auto;
+		padding: 0.75rem 1rem;
+		background: var(--bg-elevated, #0f172a);
+		border-left: 3px solid var(--cat-1-blue, #3b82f6);
+		border-radius: 0.375rem;
+	}
+
+	/* Salida estándar de consola o DataFrame TSV con tabulaciones exactas */
+	.nb-stdout {
+		grid-column: 2;
+		font-family: monospace;
+		font-size: 0.82rem;
+		white-space: pre-wrap;
+		tab-size: 8;
+		padding: 0.75rem 1rem;
+		background: var(--bg-surface, #1e293b);
+		border: 1px solid var(--border-subtle, #334155);
+		border-radius: 0.375rem;
+	}
+}
+
+/* ==========================================================================
+   EXPORTACIÓN PROFESIONAL A REPORTE EJECUTIVO PDF (@media print & @page)
+   ========================================================================== */
+@layer print {
+	@page {
+		size: letter portrait;
+		margin: 18mm 16mm;
+	}
+
+	@media print {
+		body {
+			background: #ffffff;
+			color: #000000;
+			font-size: 10.5pt;
+		}
+
+		/* Oculta barras de herramientas interactivas que no sirven en papel/PDF */
+		.ds-sidebar,
+		.ds-topbar,
+		.no-print {
+			display: none;
+		}
+
+		/* Evita que una gráfica, matriz o tabla pequeña se parta a la mitad entre páginas */
+		.ds-card,
+		.nb-cell,
+		figure,
+		.confusion-matrix {
+			break-inside: avoid;
+		}
+
+		/* Repite el encabezado <thead> en cada nueva página cuando la tabla tiene cientos de filas */
+		thead {
+			display: table-header-group;
+		}
+
+		/* Imprime la URL real junto a los enlaces de citas académicas/fuentes de datos */
+		a[href^="http"]::after {
+			content: " (" attr(href) ")";
+			font-size: 8.5pt;
+			color: #444444;
+		}
+	}
+}

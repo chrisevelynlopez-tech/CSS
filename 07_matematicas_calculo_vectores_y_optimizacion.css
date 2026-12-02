@@ -1,0 +1,145 @@
+@charset "UTF-8";
+/*
+  <title> 07 — Simulador de Matemáticas Avanzadas, Vectores 2D/3D, Ecuaciones Diferenciales y Optimización — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: laboratorio visual para álgebra lineal y transformaciones de matrices 2D/3D, descenso de gradiente sobre curvas de nivel, atractores de sistemas no lineales, grafos de investigación de operaciones y simulaciones estocásticas de Monte Carlo) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <div class="vector-space-3d">, <div class="simplex-tableau">, <div class="loss-landscape">
+  #aquí se conecta con Julia/Python/R: Julia DifferentialEquations.jl / JuMP, NumPy/SciPy (Runge-Kutta RK45, Simplex/MILP, autovalores/SVD).
+  #aquí se conecta con JavaScript: WebGL/Three.js o cálculo numérico en WebAssembly que actualiza las variables --theta, --rx, --ry, --tx, --ty.
+  #aquí se conecta con SQL: almacenamiento de escenarios paramétricos y resultados de optimización multiobjetivo (Frontera de Pareto).
+*/
+
+@layer layout, components, geometry, states;
+
+@layer layout {
+	.math-lab-shell {
+		display: grid;
+		grid-template-columns: 300px minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 860px) {
+		.math-lab-shell { grid-template-columns: 1fr; }
+	}
+}
+
+@layer components {
+	/* Notación matricial matemática estilizada con corchetes reales en CSS puro */
+	.math-matrix {
+		display: inline-grid;
+		grid-template-columns: repeat(var(--cols, 3), minmax(4.5ch, auto));
+		gap: 0.35rem 0.85rem;
+		padding: 0.5rem 0.9rem;
+		position: relative;
+		font-variant-numeric: tabular-nums;
+		font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+		/* Corchete izquierdo y derecho sin imágenes usando bordes y border-radius */
+		border-left: 2px solid var(--text-primary, #e2e8f0);
+		border-right: 2px solid var(--text-primary, #e2e8f0);
+		border-radius: 6px / 14px;
+	}
+
+	/* Tabla del Método Simplex / Investigación de Operaciones */
+	.simplex-tableau {
+		width: 100%;
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.simplex-tableau th,
+	.simplex-tableau td {
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--border-subtle, #475569);
+		text-align: right;
+	}
+
+	/* Celda pivote seleccionada en la iteración del algoritmo Simplex */
+	.simplex-tableau td[data-pivot="true"] {
+		background: color-mix(in oklch, var(--cat-5-amber, #facc15) 35%, transparent);
+		outline: 2px solid var(--cat-2-orange, #f97316);
+		font-weight: 700;
+	}
+}
+
+@layer geometry {
+	/* ======================================================================
+	   ESPACIO VECTORIAL 3D Y TRANSFORMACIONES LINEALES AFINES (CSS 3D MATRIX)
+	   #aquí va la matriz homogénea 4x4 T * R_y * R_x aplicada al vector v in R^3
+	   ====================================================================== */
+	.vector-space-3d {
+		height: 340px;
+		perspective: 900px; /* Proyección perspectiva d = 900px */
+		perspective-origin: 50% 50%;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: var(--bg-elevated, #0b1120);
+		border-radius: 0.5rem;
+	}
+
+	.vector-basis-frame {
+		width: 180px;
+		height: 180px;
+		position: relative;
+		transform-style: preserve-3d;
+		/* Transformación lineal compuesta: rotación Euler + escalado homogéneo */
+		transform:
+			rotateX(var(--rx, 24deg))
+			rotateY(var(--ry, -36deg))
+			scale3d(var(--sx, 1), var(--sy, 1), var(--sz, 1));
+		transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* Planos ortogonales XY, XZ */
+	.basis-plane-xy {
+		position: absolute;
+		inset: 0;
+		border: 1px dashed var(--cat-1-blue, #38bdf8);
+		background-image:
+			linear-gradient(to right, color-mix(in oklch, var(--cat-1-blue, #38bdf8) 20%, transparent) 1px, transparent 1px),
+			linear-gradient(to bottom, color-mix(in oklch, var(--cat-1-blue, #38bdf8) 20%, transparent) 1px, transparent 1px);
+		background-size: 30px 30px;
+	}
+
+	.basis-plane-xz {
+		position: absolute;
+		inset: 0;
+		border: 1px dashed var(--cat-3-teal, #2dd4bf);
+		transform: rotateX(90deg);
+	}
+
+	/* ======================================================================
+	   CURVAS DE NIVEL / PAISAJE DE OPTIMIZACIÓN (GRADIENT DESCENT)
+	   #aquí va el algoritmo de descenso de gradiente Adam / L-BFGS-B
+	   ====================================================================== */
+	.loss-landscape {
+		position: relative;
+		height: 260px;
+		border-radius: 0.5rem;
+		background:
+			radial-gradient(circle at 65% 42%,
+				oklch(55% 0.18 250 / 0.85) 0 12%,
+				oklch(62% 0.14 210 / 0.65) 12% 28%,
+				oklch(72% 0.12 160 / 0.45) 28% 50%,
+				oklch(82% 0.10 90 / 0.30) 50% 78%,
+				transparent 78%);
+	}
+
+	.gd-particle {
+		position: absolute;
+		left: var(--px, 65%);
+		top: var(--py, 42%);
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--cat-6-crimson, #ef4444);
+		border: 2px solid #ffffff;
+		transform: translate(-50%, -50%);
+	}
+}
+
+@layer states {
+	/* Convergencia del método numérico (Newton-Raphson / RK4 / Simplex) */
+	[data-convergence="converged"] { color: var(--state-ok, #22c55e); }
+	[data-convergence="diverging"] { color: var(--state-crit, #ef4444); font-weight: 700; }
+}

@@ -1,0 +1,85 @@
+@charset "UTF-8";
+/*
+  <title> 12 — Centro de Seguridad de TI, Gobernanza de Datos, Privacidad PII y Ética de IA — Esto es un título de hoja de estilos CSS (equivalente al <title> en HTML5) y aquí se pone: (el uso real: consola de auditoría para protección de Datos Personales Identificables PII con enmascaramiento visual, control de acceso RBAC, auditoría de equidad y sesgo algorítmico Fairness/Disparate Impact, y registro de accesos de seguridad informática) </title>
+
+  SOLO CSS PURO.
+  #aquí se conecta con HTML5: <td data-pii="true">, <section class="fairness-audit">, <table class="audit-log-table">
+  #aquí se conecta con Python: Fairlearn, AIF360 (IBM), Microsoft Presidio (detección NER de PII), Differential Privacy (Opacus/Diffprivlib).
+  #aquí se conecta con SQL: Row-Level Security (RLS) y Dynamic Data Masking en PostgreSQL / Snowflake.
+  #aquí se conecta con JavaScript: verificación de permisos RBAC antes de desenmascarar campos auditados en consola.
+*/
+
+@layer layout, security, fairness, states;
+
+@layer layout {
+	.security-gov-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+		gap: 1.25rem;
+	}
+}
+
+@layer security {
+	/* ======================================================================
+	   ENMASCARAMIENTO VISUAL DE DATOS SENSIBLES (PII / PHI / PCI)
+	   Nota de seguridad: esto protege visualmente frente a "shoulder surfing";
+	   el enmascaramiento criptográfico real debe ocurrir siempre en SQL/Backend.
+	   ====================================================================== */
+	[data-pii="masked"] {
+		filter: blur(6px);
+		user-select: none; /* Impide copiar texto sensible accidentalmente */
+		transition: filter 180ms ease;
+	}
+
+	/* Solo roles autorizados pueden revelar temporalmente al mantener foco/hover */
+	[data-role="dpo-auditor"] [data-pii="masked"]:hover {
+		filter: blur(0);
+	}
+
+	/* Etiqueta automática de clasificación de confidencialidad */
+	[data-classification]::before {
+		content: "[" attr(data-classification) "] ";
+		font-size: 0.72rem;
+		font-weight: 700;
+		font-family: monospace;
+	}
+
+	[data-classification="SECRET"]::before { color: var(--state-crit, #ef4444); }
+	[data-classification="CONFIDENTIAL"]::before { color: var(--state-warn, #f59e0b); }
+	[data-classification="PUBLIC"]::before { color: var(--state-ok, #22c55e); }
+}
+
+@layer fairness {
+	/* ======================================================================
+	   AUDITORÍA DE EQUIDAD ALGORÍTMICA (REGLA DE LOS CUATRO QUINTOS: DI >= 0.80)
+	   #aquí va el cálculo de Disparate Impact y Equalized Odds en Fairlearn
+	   ====================================================================== */
+	.fairness-meter {
+		position: relative;
+		height: 22px;
+		border-radius: 0.375rem;
+		background: var(--bg-elevated, #1e293b);
+		/* Banda de cumplimiento legal/ético entre 0.80 y 1.25 (aprox. 40%..62% en escala [0,2]) */
+		background-image: linear-gradient(
+			to right,
+			color-mix(in oklch, var(--state-crit, #ef4444) 22%, transparent) 0% 40%,
+			color-mix(in oklch, var(--state-ok, #22c55e) 22%, transparent) 40% 62.5%,
+			color-mix(in oklch, var(--state-warn, #f59e0b) 22%, transparent) 62.5% 100%
+		);
+	}
+
+	.fairness-indicator {
+		position: absolute;
+		top: -3px;
+		bottom: -3px;
+		left: var(--di-pos, 50%);
+		width: 4px;
+		background: var(--text-primary, #ffffff);
+	}
+}
+
+@layer states {
+	[data-bias-alert="violated"] {
+		border: 2px solid var(--state-crit, #ef4444);
+	}
+}
