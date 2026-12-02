@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDA y DataFrames — esto es un título y aquí se pone (Explorador de Análisis Exploratorio de Datos, DataFrames, Histogramas, Boxplots y Correlaciones)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/02_explorador_eda_y_dataframes.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>02 · Estudio de Análisis Exploratorio de Datos (EDA)</h1>
+    <!-- Nota HTML5: data-dtype, data-null y variables CSS inline (--freq, --corr) conectan el DataFrame de Python/SQL con CSS puro. -->
+    <div class="eda-workspace" style="margin-top:1rem;">
+      <div class="eda-summary-strip">
+        <div class="eda-kpi"><strong>Registros</strong><p class="ds-numeric" style="text-align:left;font-size:1.4rem;">1,450,210</p></div>
+        <div class="eda-kpi"><strong>Columnas</strong><p class="ds-numeric" style="text-align:left;font-size:1.4rem;">42</p></div>
+        <div class="eda-kpi"><strong>Nulos Globales</strong><p class="ds-numeric" style="text-align:left;font-size:1.4rem;">1.84%</p></div>
+      </div>
+
+      <section class="ds-card">
+        <h2>Histograma de Distribución (CSS Puro)</h2>
+        <div class="eda-histogram">
+          <div class="eda-histogram__bin" style="--freq:0.15"></div>
+          <div class="eda-histogram__bin" style="--freq:0.38"></div>
+          <div class="eda-histogram__bin" style="--freq:0.72"></div>
+          <div class="eda-histogram__bin" style="--freq:0.95"></div>
+          <div class="eda-histogram__bin" style="--freq:0.84"></div>
+          <div class="eda-histogram__bin" style="--freq:0.51"></div>
+          <div class="eda-histogram__bin" style="--freq:0.22"></div>
+          <div class="eda-histogram__bin" style="--freq:0.09"></div>
+        </div>
+        <h3 style="margin-top:1rem;">Boxplot de Tukey (Q1, Mediana, Q3)</h3>
+        <div class="eda-boxplot">
+          <div class="eda-boxplot__whisker" style="--w-min:12%;--w-max:88%;"></div>
+          <div class="eda-boxplot__iqr" style="--q1:30%;--q3:68%;"></div>
+          <div class="eda-boxplot__median" style="--q2:48%;"></div>
+        </div>
+      </section>
+
+      <section class="ds-card">
+        <h2>Matriz de Correlación OKLCH (3×3)</h2>
+        <div class="eda-corr-matrix" style="--n-vars:3;margin-top:0.75rem;">
+          <div class="eda-corr-cell" data-sign="pos" style="--corr:1.0;">1.00</div>
+          <div class="eda-corr-cell" data-sign="pos" style="--corr:0.78;">0.78</div>
+          <div class="eda-corr-cell" data-sign="neg" style="--corr:-0.64;">-0.64</div>
+          <div class="eda-corr-cell" data-sign="pos" style="--corr:0.78;">0.78</div>
+          <div class="eda-corr-cell" data-sign="pos" style="--corr:1.0;">1.00</div>
+          <div class="eda-corr-cell" data-sign="neg" style="--corr:-0.25;">-0.25</div>
+          <div class="eda-corr-cell" data-sign="neg" style="--corr:-0.64;">-0.64</div>
+          <div class="eda-corr-cell" data-sign="neg" style="--corr:-0.25;">-0.25</div>
+          <div class="eda-corr-cell" data-sign="pos" style="--corr:1.0;">1.00</div>
+        </div>
+      </section>
+
+      <div class="eda-dataframe-wrap">
+        <table class="eda-dataframe">
+          <thead>
+            <tr>
+              <th>id_obs</th>
+              <th data-dtype="float64">ingreso</th>
+              <th data-dtype="int64">edad</th>
+              <th data-dtype="float64">z_score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0</th><td data-dtype="float">42510.50</td><td data-dtype="int">34</td><td data-dtype="float">0.42</td></tr>
+            <tr><th scope="row">1</th><td data-null="true"></td><td data-dtype="int">29</td><td data-dtype="float">-0.81</td></tr>
+            <tr><th scope="row">2</th><td data-dtype="float" data-outlier="extreme">980400.00</td><td data-dtype="int">51</td><td data-dtype="float" data-outlier="extreme">4.85</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

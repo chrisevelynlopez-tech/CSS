@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguridad TI, Privacidad PII y Ética IA — esto es un título y aquí se pone (Enmascaramiento PII, Clasificación y Equidad Algorítmica)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/12_seguridad_gobernanza_privacidad_y_etica_ia.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;" data-role="dpo-auditor">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>12 · Centro de Seguridad, Gobernanza PII y Ética Algorítmica</h1>
+    <div class="security-gov-grid" style="margin-top:1rem;">
+      <section class="ds-card">
+        <h2>Registros Protegidos (Pasa el cursor como Auditor DPO)</h2>
+        <p data-classification="SECRET">CURP: <span data-pii="masked">AAAA900101HDFXYZ01</span></p>
+        <p data-classification="CONFIDENTIAL">Correo: <span data-pii="masked">paciente@hospital.org</span></p>
+        <p data-classification="PUBLIC">Cohorte: Región Centro</p>
+      </section>
+      <section class="ds-card" data-bias-alert="violated">
+        <h2>Auditoría de Equidad (Disparate Impact = 0.71 &lt; 0.80)</h2>
+        <div class="fairness-meter" style="margin-top:1rem;">
+          <div class="fairness-indicator" style="--di-pos:35%;"></div>
+        </div>
+        <p style="margin-top:0.75rem;">Fuera de la banda verde [0.80, 1.25]. Requiere mitigación de sesgo.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT y Telemetría Streaming — esto es un título y aquí se pone (Sensores MQTT/Kafka, Sparklines CSS y Detección de Anomalías)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/08_iot_telemetria_tiempo_real_y_streaming.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>08 · Centro de Control IoT y Telemetría en Tiempo Real</h1>
+    <div class="iot-command-center" style="margin-top:1rem;">
+      <article class="sensor-tile" data-online="true">
+        <strong>Turbina A-01 (RPM)</strong><div class="sensor-heartbeat"></div>
+        <div class="sensor-reading">3,412</div>
+        <div class="telemetry-sparkline">
+          <div class="spark-sample" style="--val:0.55"></div><div class="spark-sample" style="--val:0.60"></div>
+          <div class="spark-sample" style="--val:0.58"></div><div class="spark-sample" style="--val:0.62"></div>
+        </div>
+      </article>
+      <article class="sensor-tile" data-anomaly="true" data-online="true">
+        <strong>Caldera B-04 (°C)</strong><div class="sensor-heartbeat"></div>
+        <div class="sensor-reading">148.9°</div>
+        <div class="telemetry-sparkline">
+          <div class="spark-sample" style="--val:0.45"></div><div class="spark-sample" style="--val:0.48"></div>
+          <div class="spark-sample" style="--val:0.52"></div><div class="spark-sample" style="--val:0.98"></div>
+        </div>
+      </article>
+      <article class="sensor-tile" data-online="false">
+        <strong>Nodo Campo C-09</strong><div class="sensor-heartbeat"></div>
+        <div class="sensor-reading">--</div>
+        <div class="telemetry-sparkline"><div class="spark-sample" style="--val:0.1"></div></div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

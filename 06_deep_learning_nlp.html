@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Learning y NLP — esto es un título y aquí se pone (Arquitectura Neuronal, Tokens NER y Auto-Atención Transformer)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/06_deep_learning_redes_neuronales_y_nlp.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>06 · Estudio de Deep Learning, Redes Neuronales y NLP</h1>
+    <div class="dl-nlp-workspace" style="margin-top:1rem;">
+      <section class="ds-card">
+        <h2>Topología de Red Neuronal</h2>
+        <div class="nn-architecture">
+          <div class="nn-layer-col"><small>Input</small><div class="nn-neuron" style="--act:0.9"></div><div class="nn-neuron" style="--act:0.4"></div><div class="nn-neuron" style="--act:0.7"></div></div>
+          <div class="nn-layer-col"><small>Dense</small><div class="nn-neuron" style="--act:0.8"></div><div class="nn-neuron" style="--act:0.2"></div><div class="nn-neuron" style="--act:0.95"></div></div>
+          <div class="nn-layer-col" data-grad="vanishing"><small>Output</small><div class="nn-neuron" style="--act:0.99"></div><div class="nn-neuron" style="--act:0.1"></div></div>
+        </div>
+        <h3 style="margin-top:1rem;">Tokens BPE &amp; NER</h3>
+        <div class="nlp-token-stream" style="margin-top:0.5rem;">
+          <span class="nlp-token" data-ner="PER" style="--prob:0.92;">Ana</span>
+          <span class="nlp-token" style="--prob:0.80;">entrenó</span>
+          <span class="nlp-token" data-ner="ORG" style="--prob:0.88;">UNITEC</span>
+          <span class="nlp-token" data-ner="METRIC" style="--prob:0.95;">AUC 0.96</span>
+        </div>
+      </section>
+      <section class="ds-card">
+        <h2>Mapa de Auto-Atención (4×4)</h2>
+        <div class="attention-heatmap" style="--seq-len:4;margin-top:0.75rem;">
+          <div class="attention-weight" style="--attn:0.9"></div><div class="attention-weight" style="--attn:0.2"></div><div class="attention-weight" style="--attn:0.1"></div><div class="attention-weight" style="--attn:0.4"></div>
+          <div class="attention-weight" style="--attn:0.3"></div><div class="attention-weight" style="--attn:0.85"></div><div class="attention-weight" style="--attn:0.6"></div><div class="attention-weight" style="--attn:0.1"></div>
+          <div class="attention-weight" style="--attn:0.15"></div><div class="attention-weight" style="--attn:0.5"></div><div class="attention-weight" style="--attn:0.95"></div><div class="attention-weight" style="--attn:0.3"></div>
+          <div class="attention-weight" style="--attn:0.7"></div><div class="attention-weight" style="--attn:0.2"></div><div class="attention-weight" style="--attn:0.4"></div><div class="attention-weight" style="--attn:0.88"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
