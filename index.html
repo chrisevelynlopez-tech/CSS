@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Nota HTML5: <title> define el nombre de la pestaña del navegador y el título para buscadores/lectores de pantalla. -->
+  <title>Portal Maestro CSS Senior — esto es un título y aquí se pone (Catálogo vivo de componentes, temáticas sin JS y aplicaciones de Ingeniería en Ciencia de Datos)</title>
+  <!-- Nota HTML5: primero cargamos el sistema base @layer y tokens; después los estilos específicos de este catálogo. -->
+  <link rel="stylesheet" href="./css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="./catalogo_senior_css.css">
+</head>
+<body>
+  <div class="ds-app-shell">
+    <!-- Nota HTML5: <header> agrupa la barra superior de contexto y el selector de temáticas. -->
+    <header class="ds-topbar ds-card">
+      <h1>Biblia Viva de CSS para Ingeniería en Ciencia de Datos Senior</h1>
+      <p>Todo lo mostrado en esta página funciona <strong>100% con HTML5 + CSS puro</strong> (cero JavaScript): cambia de temática, abre pestañas, acordeones, modales y navega a las 12 aplicaciones analíticas.</p>
+
+      <!-- Nota HTML5: radio inputs con el mismo atributo name="theme" permiten a CSS :has(#theme-...:checked) cambiar todo el diseño. -->
+      <div class="theme-bar" role="radiogroup" aria-label="Selector de Temática CSS Puro">
+        <strong>Temática:</strong>
+        <label class="theme-pill"><input type="radio" name="theme" id="theme-light" checked> Científico Claro</label>
+        <label class="theme-pill"><input type="radio" name="theme" id="theme-dark"> Laboratorio Oscuro</label>
+        <label class="theme-pill"><input type="radio" name="theme" id="theme-highcontrast"> Alto Contraste AAA</label>
+        <label class="theme-pill"><input type="radio" name="theme" id="theme-cyber"> Observabilidad Neón</label>
+        <label class="theme-pill"><input type="radio" name="theme" id="theme-paper"> Editorial Paper</label>
+      </div>
+    </header>
+
+    <!-- Nota HTML5: <aside> + <nav> estructuran la barra lateral de navegación rápida por bloques. -->
+    <aside class="ds-sidebar ds-card">
+      <h2>Índice del Catálogo</h2>
+      <nav aria-label="Secciones del catálogo">
+        <ul>
+          <li><a href="#botones">1. Botones y Estados</a></li>
+          <li><a href="#tarjetas">2. Tarjetas, Glass y @property</a></li>
+          <li><a href="#tabs-acordeon">3. Tabs y Acordeones sin JS</a></li>
+          <li><a href="#formularios">4. Formularios Hiperparámetros</a></li>
+          <li><a href="#overlays">5. Tooltips, Modales y Skeletons</a></li>
+          <li><a href="#apps-ds">6. Las 12 Aplicaciones de Ciencia de Datos</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Nota HTML5: <main> contiene el contenido principal único del documento. -->
+    <main class="ds-main">
+      <section id="botones" class="catalog-section ds-card">
+        <h2>1. Bloques de Botones (<span class="has-tooltip" tabindex="0" data-tooltip="Usa <button type='button'> para acciones UI&#10;y nunca <div> clicables.">Nota HTML5</span>)</h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn--primary">Entrenar Modelo</button>
+          <button type="button" class="btn btn--secondary">Exportar Parquet</button>
+          <button type="button" class="btn btn--ghost">Ver Logs</button>
+          <button type="button" class="btn btn--danger">Purgar Clúster</button>
+          <button type="button" class="btn btn--primary btn--pill">Pipeline Pill</button>
+          <button type="button" class="btn btn--primary btn--loading" aria-busy="true">Procesando...</button>
+          <button type="button" class="btn btn--primary" disabled>Deshabilitado</button>
+        </div>
+      </section>
+
+      <section id="tarjetas" class="catalog-section ds-card">
+        <h2>2. Tarjetas (KPI, Alerta Relacional <code>:has()</code>, Glassmorphism y Borde Gradiente <code>@property</code>)</h2>
+        <div class="cards-grid">
+          <article class="card-demo">
+            <span class="badge">Producción</span>
+            <h3>XGBoost Churn v4.2</h3>
+            <p class="ds-numeric" style="font-size:1.8rem;font-weight:800;text-align:left;"><data value="0.942">0.942</data> AUC-ROC</p>
+            <button type="button" class="btn btn--secondary">Inspeccionar SHAP</button>
+          </article>
+
+          <article class="card-demo ds-card">
+            <span class="badge badge--crit" data-severity="critical">Alerta Crítica</span>
+            <h3>Data Drift: ingreso_mensual</h3>
+            <p>La tarjeta completa detecta <code>data-severity="critical"</code> mediante <code>:has()</code>.</p>
+            <button type="button" class="btn btn--danger">Reentrenar</button>
+          </article>
+
+          <article class="card-demo card-demo--glass">
+            <span class="badge">Glassmorphism</span>
+            <h3>backdrop-filter: blur()</h3>
+            <p>Ideal para paneles flotantes sobre mapas geoespaciales o grafos 3D.</p>
+            <button type="button" class="btn btn--ghost">Fijar Panel</button>
+          </article>
+
+          <article class="card-demo card-demo--glow">
+            <span class="badge">LLM / GPU</span>
+            <h3>Borde Animado @property</h3>
+            <p>Gradiente cónico rotando sobre <code>--border-spin</code> tipado en CSS puro.</p>
+            <button type="button" class="btn btn--primary">Ver Inferencia</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="tabs-acordeon" class="catalog-section ds-card">
+        <h2>3. Pestañas Multi-Lenguaje y Acordeón Nativo (Cero JavaScript)</h2>
+        <div class="tabs">
+          <input type="radio" name="lang-tabs" id="tab-py" class="tabs__radio" checked>
+          <label for="tab-py" class="tabs__label">Python</label>
+          <input type="radio" name="lang-tabs" id="tab-sql" class="tabs__radio">
+          <label for="tab-sql" class="tabs__label">SQL</label>
+          <input type="radio" name="lang-tabs" id="tab-r" class="tabs__radio">
+          <label for="tab-r" class="tabs__label">R</label>
+          <input type="radio" name="lang-tabs" id="tab-julia" class="tabs__radio">
+          <label for="tab-julia" class="tabs__label">Julia</label>
+
+          <div class="tabs__panel" data-panel="py">
+            <pre class="ds-code-block">import polars as pl
+df = pl.scan_parquet("s3://datalake/eventos.parquet")
+# Tabulación de 4 espacios preservada con white-space: pre y tab-size: 4</pre>
+          </div>
+          <div class="tabs__panel" data-panel="sql">
+            <pre class="ds-code-block">SELECT segmento, AVG(ltv) AS ltv_medio
+FROM clientes_gold
+GROUP BY segmento;</pre>
+          </div>
+          <div class="tabs__panel" data-panel="r">
+            <pre class="ds-code-block">library(survival)
+fit &lt;- survfit(Surv(tiempo, evento) ~ cohorte, data = pacientes)</pre>
+          </div>
+          <div class="tabs__panel" data-panel="julia">
+            <pre class="ds-code-block">using DifferentialEquations
+prob = ODEProblem(lorenz!, u0, (0.0, 100.0))</pre>
+          </div>
+        </div>
+
+        <details class="accordion">
+          <summary class="accordion__trigger">Acordeón nativo &lt;details&gt;: Hiperparámetros LightGBM</summary>
+          <div class="accordion__body"><code>num_leaves=63</code>, <code>learning_rate=0.03</code>, <code>colsample_bytree=0.8</code> — Sin JavaScript.</div>
+        </details>
+      </section>
+
+      <section id="formularios" class="catalog-section ds-card">
+        <h2>4. Formularios de Hiperparámetros (<code>:placeholder-shown</code>, <code>:user-invalid</code>, Switch)</h2>
+        <div class="cards-grid">
+          <div class="field">
+            <input type="number" id="lr-input" class="field__input" placeholder=" " min="0.0001" max="1" step="0.0001" required>
+            <label for="lr-input" class="field__label">Learning Rate (0.0001 – 1.0)</label>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="switch__input" checked>
+            <span class="switch__track"></span>
+            <span>Activar Early Stopping</span>
+          </label>
+          <label>
+            Umbral de Decisión (<code>accent-color</code>)
+            <input type="range" min="0" max="100" value="65" style="width:100%;accent-color:var(--accent);">
+          </label>
+        </div>
+      </section>
+
+      <section id="overlays" class="catalog-section ds-card">
+        <h2>5. Modales <code>:target</code>, Tooltips y Skeleton Loaders</h2>
+        <div class="btn-group">
+          <a href="#modal-senior" class="btn btn--primary">Abrir Modal CSS Puro (:target)</a>
+          <span class="has-tooltip" tabindex="0" data-tooltip="Precisión = TP / (TP + FP)&#10;Recall = TP / (TP + FN)">Pasa el cursor por este Tooltip</span>
+        </div>
+        <div class="skeleton" style="width:60%;"></div>
+        <div class="skeleton" style="height:64px;"></div>
+      </section>
+
+      <section id="apps-ds" class="catalog-section ds-card">
+        <h2>6. Todas las Páginas de Aplicación para Ingeniería en Ciencia de Datos Senior</h2>
+        <ul class="portal-links">
+          <li><a class="portal-link" href="./paginas_ciencia_datos/02_eda_dataframes.html">02 · EDA y DataFrames<small>Histogramas, Boxplots de Tukey, Correlación OKLCH</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/03_pipeline_etl_sql_nosql.html">03 · Pipelines ETL, SQL &amp; NoSQL<small>Grafo DAG, Editor SQL, Árbol JSON/Grafos</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/04_computo_paralelo_mlops.html">04 · Cómputo Paralelo &amp; MLOps<small>Workers GPU, Gauge Donut, Model Registry</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/05_laboratorio_ml_drift.html">05 · Laboratorio ML &amp; Data Drift<small>Matriz de Confusión, SHAP Divergente, PSI</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/06_deep_learning_nlp.html">06 · Deep Learning &amp; NLP<small>Capas Neuronales, Tokens NER, Atención Transformer</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/07_matematicas_vectores_optimizacion.html">07 · Matemáticas, Vectores 3D &amp; Optimización<small>Espacio 3D CSS, Matriz, Simplex, Curvas de Nivel</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/08_iot_telemetria_streaming.html">08 · IoT &amp; Streaming Tiempo Real<small>Sensores MQTT/Kafka, Sparklines, Anomalías</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/09_sector_salud_bioestadistica.html">09 · Sector Salud &amp; Bioestadística<small>Biomarcadores, Forest Plot IC 95%, Triaje</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/10_sector_privado_mercadotecnia.html">10 · Sector Privado &amp; Mercadotecnia<small>Embudo clip-path, Cohortes, Test A/B Bayesiano</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/11_sector_publico_demografia.html">11 · Sector Público &amp; Demografía<small>Pirámide Poblacional, Mapa Coroplético SVG</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/12_seguridad_gobernanza_etica.html">12 · Seguridad TI, PII &amp; Ética IA<small>Enmascaramiento PII, Clasificación, Equidad</small></a></li>
+          <li><a class="portal-link" href="./paginas_ciencia_datos/13_notebooks_reportes_print.html">13 · Notebooks Multi-Kernel &amp; PDF<small>Python/R/Julia/Scala/SQL + @media print</small></a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="ds-footer ds-card">
+      <p>Fuente de consulta local: <strong>Tomos I, II y III</strong> en Markdown + <strong>13 Hojas CSS</strong> + <strong>13 Páginas HTML5</strong> listas para abrir en navegador.</p>
+    </footer>
+  </div>
+
+  <!-- Modal controlado 100% por :target -->
+  <div id="modal-senior" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Modal 100% CSS Puro (:target)</h3>
+      <p>Este cuadro flotante apareció al coincidir el fragmento <code>#modal-senior</code> de la URL con el <code>id="modal-senior"</code> de este contenedor.</p>
+      <a href="#cerrar" class="btn btn--secondary">Cerrar Modal</a>
+    </div>
+  </div>
+</body>
+</html>
