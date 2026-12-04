@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipelines ETL, SQL &amp; NoSQL — esto es un título y aquí se pone (Orquestador visual DAG, Editor SQL y Documentos NoSQL)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/03_pipeline_etl_y_bases_datos_sql_nosql.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>03 · Orquestador de Pipelines ETL, SQL &amp; NoSQL</h1>
+    <div class="etl-studio" style="margin-top:1rem;">
+      <header class="etl-toolbar ds-card">
+        <strong>DAG: ingesta_clientes_diaria</strong>
+        <span data-status="healthy">Scheduler Activo</span>
+      </header>
+      <aside class="etl-catalog ds-card">
+        <h3>Fuentes de Datos</h3>
+        <ul style="list-style:none;display:grid;gap:0.5rem;margin-top:0.5rem;">
+          <li data-engine="sql" style="padding:0.4rem;">PostgreSQL OLTP</li>
+          <li data-engine="nosql-doc" style="padding:0.4rem;">MongoDB Eventos</li>
+          <li data-engine="nosql-graph" style="padding:0.4rem;">Neo4j Fraude</li>
+          <li data-engine="datalake-parquet" style="padding:0.4rem;">S3 Lakehouse Parquet</li>
+        </ul>
+      </aside>
+      <section class="etl-dag-canvas">
+        <ol class="dag-pipeline">
+          <li class="dag-node" data-run="success"><strong>Extract API</strong><br><small>1.2M filas</small></li>
+          <li class="dag-node" data-run="running"><strong>Spark Transform</strong><br><small>Deduplicación</small></li>
+          <li class="dag-node" data-run="upstream_failed"><strong>Load Gold</strong><br><small>En espera</small></li>
+        </ol>
+      </section>
+      <section class="etl-query-pane ds-card">
+        <h3>Consulta SQL Analítica</h3>
+        <pre class="sql-editor">SELECT	cliente_id,
+	SUM(monto) OVER (PARTITION BY region) AS total_regional
+FROM	ventas_silver
+WHERE	fecha >= CURRENT_DATE - INTERVAL '30 days';</pre>
+      </section>
+      <aside class="etl-inspector ds-card">
+        <h3>Documento NoSQL (BSON)</h3>
+        <ul class="nosql-tree">
+          <li><span class="nosql-key">_id</span>: <span class="nosql-type-str">"evt_9912"</span></li>
+          <li><span class="nosql-key">latencia_ms</span>: <span class="nosql-type-num">14.2</span></li>
+          <li><span class="nosql-key">payload</span>: <span class="nosql-type-doc">{Object}</span></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

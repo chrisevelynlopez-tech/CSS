@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector Salud y Bioestadística — esto es un título y aquí se pone (Biomarcadores, Forest Plot IC 95% y Triaje Predictivo)</title>
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/01_fundamentos_y_sistema_diseno_ds.css">
+  <link rel="stylesheet" href="../css_paginas_ciencia_datos/09_sector_salud_genomica_y_bioestadistica.css">
+</head>
+<body>
+  <main class="ds-main" style="padding:1.5rem;max-width:1280px;margin:auto;">
+    <p><a href="../index.html">← Volver al Portal Maestro</a></p>
+    <h1>09 · Analítica Clínica, Genómica y Bioestadística</h1>
+    <div class="health-analytics-grid" style="margin-top:1rem;">
+      <section class="ds-card">
+        <h2>Biomarcadores del Paciente</h2>
+        <div class="biomarker-row" data-triage="green"><span>Glucosa (mg/dL)</span><div class="biomarker-range-track"><div class="biomarker-normal-band" style="--ref-low:25%;--ref-high:65%;"></div><div class="biomarker-patient-dot" style="--val-pos:48%;"></div></div><span class="ds-numeric">92</span></div>
+        <div class="biomarker-row" data-triage="red"><span>Troponina I</span><div class="biomarker-range-track"><div class="biomarker-normal-band" style="--ref-low:5%;--ref-high:30%;"></div><div class="biomarker-patient-dot" style="--val-pos:85%;"></div></div><span class="ds-numeric" data-pvalue-sig="true">0.48</span></div>
+      </section>
+      <section class="ds-card">
+        <h2>Forest Plot (Hazard Ratio IC 95%)</h2>
+        <div class="forest-plot-row"><span>Tratamiento A</span><div class="forest-axis"><div class="forest-ci-line" style="--ci-low:20%;--ci-high:45%;"></div><div class="forest-point-estimate" style="--hr-pos:32%;"></div></div><span class="ds-numeric" data-pvalue-sig="true">0.64</span></div>
+        <div class="forest-plot-row"><span>Comorbilidad X</span><div class="forest-axis"><div class="forest-ci-line" style="--ci-low:55%;--ci-high:82%;"></div><div class="forest-point-estimate" style="--hr-pos:68%;"></div></div><span class="ds-numeric" data-pvalue-sig="true">1.45</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
